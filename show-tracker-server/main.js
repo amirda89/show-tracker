@@ -90,7 +90,7 @@ app.post("/api/shows", requireAuthUser, async (req, res) => {
         ? Math.max(1, Number(total_episodes))
         : null;
 
-    const result = await sql`
+    const inserted = await sql`
       INSERT INTO shows (title, media_type, status, current_episode, total_episodes, profileid, userid)
       VALUES (${title}, ${media_type}, ${status}, ${normalizedEpisode}, ${normalizedTotal}, ${profile_id}, ${req.userId})
       RETURNING *
