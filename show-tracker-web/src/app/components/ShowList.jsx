@@ -8,6 +8,7 @@ export default function ShowList({
   onEdit,
   onDelete,
   onEpisodeChange,
+  onMarkCompleted,
 }) {
   if (!shows.length) {
     return <EmptyState activeFilter={activeFilter} />;
@@ -23,6 +24,7 @@ export default function ShowList({
           onEdit={onEdit}
           onDelete={onDelete}
           onEpisodeChange={onEpisodeChange}
+          onMarkCompleted={onMarkCompleted}
         />
       ))}
     </div>
