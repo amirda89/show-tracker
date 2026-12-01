@@ -95,7 +95,24 @@ app.post("/api/shows", requireAuthUser, async (req, res) => {
       VALUES (${title}, ${media_type}, ${status}, ${normalizedEpisode}, ${normalizedTotal}, ${profile_id}, ${req.userId})
       RETURNING *
     `;
-    res.status(201).json(result[0]);
+
+    const [createdShow] = await sql`
+      SELECT
+        shows.id,
+        shows.title,
+        shows.media_type,
+        shows.status,
+        shows.current_episode,
+        shows.total_episodes,
+        shows.profileid,
+        profiles.name AS profilename
+      FROM shows
+      LEFT JOIN profiles
+        ON shows.profileid = profiles.id AND profiles.userid = ${req.userId}
+      WHERE shows.id = ${inserted[0].id} AND shows.userid = ${req.userId}
+    `;
+
+    res.status(201).json(createdShow);
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: "Failed to create show" });
@@ -130,7 +147,7 @@ app.put("/api/shows/:id", requireAuthUser, async (req, res) => {
         ? Math.max(1, Number(total_episodes))
         : null;
 
-    const result = await sql`
+    const updated = await sql`
       UPDATE shows
       SET
         title = ${title},
@@ -144,11 +161,27 @@ app.put("/api/shows/:id", requireAuthUser, async (req, res) => {
       RETURNING *
     `;
 
-    if (result.length === 0) {
+    if (updated.length === 0) {
       return res.status(404).json({ error: "Show not found" });
     }
 
-    res.json(result[0]);
+    const [updatedShow] = await sql`
+      SELECT
+        shows.id,
+        shows.title,
+        shows.media_type,
+        shows.status,
+        shows.current_episode,
+        shows.total_episodes,
+        shows.profileid,
+        profiles.name AS profilename
+      FROM shows
+      LEFT JOIN profiles
+        ON shows.profileid = profiles.id AND profiles.userid = ${req.userId}
+      WHERE shows.id = ${id} AND shows.userid = ${req.userId}
+    `;
+
+    res.json(updatedShow);
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: "Failed to update show" });

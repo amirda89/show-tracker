@@ -131,7 +131,8 @@ export default function ShowTracker() {
       const resolvedProfileName =
         resolvedProfileId == null
           ? null
-          : (createdShow.profile_name ??
+          : (createdShow.profilename ??
+            createdShow.profile_name ??
             createdShow.profileName ??
             newShow.profile_name ??
             matchedProfile?.name ??
@@ -195,7 +196,8 @@ export default function ShowTracker() {
       const resolvedProfileName =
         resolvedProfileId == null
           ? null
-          : (updatedShow.profile_name ??
+          : (updatedShow.profilename ??
+            updatedShow.profile_name ??
             updatedShow.profileName ??
             updatedFields.profile_name ??
             matchedProfile?.name ??
