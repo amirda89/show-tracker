@@ -112,6 +112,10 @@ export default function ShowForm({ initialShow = null, onSubmit, onClose }) {
         ? "Completed"
         : status;
 
+    const matchedProfile = profiles.find(
+      (p) => String(p.id ?? p._id) === String(profileId),
+    );
+
     try {
       await onSubmit({
         title: title.trim(),
@@ -120,6 +124,7 @@ export default function ShowForm({ initialShow = null, onSubmit, onClose }) {
         current_episode: normalizedEpisode,
         total_episodes: isMovie ? 1 : parsedTotal,
         profile_id: profileId ? Number(profileId) : null,
+        profile_name: profileId ? (matchedProfile?.name ?? null) : null,
       });
     } catch (error) {
       setFormError(

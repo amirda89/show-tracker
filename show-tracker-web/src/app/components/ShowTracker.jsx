@@ -118,6 +118,13 @@ export default function ShowTracker() {
 
       const createdShow = getShowFromResponse(data);
 
+      const profileId =
+        createdShow.profile_id ?? createdShow.profileId ?? newShow.profile_id;
+
+      const matchedProfile = profiles.find(
+        (p) => (p.id ?? p._id) === profileId,
+      );
+
       setShows((current) => [
         {
           ...createdShow,
@@ -127,6 +134,11 @@ export default function ShowTracker() {
             createdShow.current_episode ??
             newShow.current_episode ??
             0,
+          profile_name:
+            createdShow.profile_name ??
+            createdShow.profileName ??
+            matchedProfile?.name ??
+            null,
         },
         ...current,
       ]);
@@ -161,6 +173,25 @@ export default function ShowTracker() {
 
       const updatedShow = getShowFromResponse(data);
 
+      const resolvedProfileId =
+        updatedShow.profile_id ??
+        updatedShow.profileId ??
+        updatedFields.profile_id ??
+        null;
+
+      const matchedProfile = profiles.find(
+        (p) => String(p.id ?? p._id) === String(resolvedProfileId),
+      );
+
+      const resolvedProfileName =
+        resolvedProfileId == null
+          ? null
+          : (updatedShow.profile_name ??
+            updatedShow.profileName ??
+            updatedFields.profile_name ??
+            matchedProfile?.name ??
+            null);
+
       setShows((current) =>
         current.map((show) =>
           show.id === id
@@ -168,6 +199,8 @@ export default function ShowTracker() {
                 ...show,
                 ...updatedShow,
                 id: updatedShow.id ?? updatedShow._id ?? id,
+                profile_id: resolvedProfileId,
+                profile_name: resolvedProfileName,
                 currentEpisode:
                   updatedShow.currentEpisode ??
                   updatedShow.current_episode ??
