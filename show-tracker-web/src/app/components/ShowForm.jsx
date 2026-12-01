@@ -18,7 +18,10 @@ export default function ShowForm({ initialShow = null, onSubmit, onClose }) {
   );
   const [profiles, setProfiles] = useState([]);
   const [profileId, setProfileId] = useState(
-    initialShow?.profileid ?? initialShow?.profileId ?? "",
+    initialShow?.profile_id ??
+      initialShow?.profileid ??
+      initialShow?.profileId ??
+      "",
   );
 
   const [newProfileName, setNewProfileName] = useState("");
